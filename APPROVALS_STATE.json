@@ -1,0 +1,43 @@
+{
+  "intakeOpen": false,
+  "pendingApprovals": [],
+  "acceptedApprovals": [],
+  "rejectedApprovals": [],
+  "history": [
+    {
+      "eventAt": "2026-04-29T17:58:33-0700",
+      "type": "apply",
+      "scope": "approvals",
+      "commands": [],
+      "targets": [
+        "codex",
+        "claude",
+        "cursor",
+        "windsurf"
+      ],
+      "result": "applied"
+    },
+    {
+      "eventAt": "2026-04-29T23:37:52-0700",
+      "type": "apply",
+      "scope": "approvals",
+      "commands": [],
+      "targets": [
+        "codex",
+        "claude",
+        "cursor",
+        "windsurf"
+      ],
+      "result": "applied"
+    }
+  ],
+  "lastOpenedAt": null,
+  "lastClosedAt": null,
+  "notes": [
+    "This file tracks the approval-intake workflow for APPROVALS.md.",
+    "APPROVALS.md is updated only when intake is closed.",
+    "After `close approvals`, newly accepted prefixes should be applied to supported installed agents where patch mechanisms are known, and that apply pass should be recorded in `history`.",
+    "`apply approvals` reapplies the current approved set from APPROVALS.md to supported installed agent configs without changing the approved set or intake state, and it should be recorded in `history`.",
+    "`apply all` should run the command sync, approval sync, and global system-guidance sync."
+  ]
+}

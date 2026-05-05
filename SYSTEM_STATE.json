@@ -1,0 +1,38 @@
+{
+  "intakeOpen": false,
+  "pendingGuidance": [],
+  "acceptedRevisions": [],
+  "rejectedGuidance": [],
+  "history": [
+    {
+      "eventAt": "2026-04-29T23:37:52-0700",
+      "type": "apply",
+      "scope": "system",
+      "targets": [
+        "codex",
+        "claude",
+        "cursor",
+        "windsurf"
+      ],
+      "result": "applied",
+      "metrics": {
+        "chars": 0,
+        "lines": 0,
+        "approxTokens": 0,
+        "warningLevel": "none",
+        "warning": ""
+      }
+    }
+  ],
+  "lastOpenedAt": null,
+  "lastClosedAt": null,
+  "notes": [
+    "This file tracks the system-guidance intake workflow for SYSTEM.md.",
+    "SYSTEM.md is updated only when intake is closed.",
+    "While SYSTEM.md intake is open, user submissions should be restated and structured into a concise general prompt before incorporation.",
+    "Each review cycle should include a prompt-size warning when the canonical prompt is getting large relative to always-on context budget.",
+    "After `close system`, the accepted canonical prompt should be applied to supported installed agents where patch mechanisms are known, and that apply pass should be recorded in `history`.",
+    "`apply system` reapplies the current canonical prompt from SYSTEM.md to supported installed agent configs without changing the prompt or intake state, and it should be recorded in `history`.",
+    "`apply all` should run the command sync, approval sync, and global system-guidance sync."
+  ]
+}

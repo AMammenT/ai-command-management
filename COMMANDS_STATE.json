@@ -1,0 +1,230 @@
+{
+  "intakeOpen": false,
+  "pendingCommands": [],
+  "acceptedCommands": [
+    {
+      "command": "ps",
+      "reviewedAt": "2026-04-29",
+      "status": "accepted",
+      "notes": [
+        "Syntactically valid command prefix.",
+        "Feasible on this macOS environment.",
+        "Reasonable non-destructive process-inspection prefix."
+      ]
+    },
+    {
+      "command": "ls",
+      "reviewedAt": "2026-04-29",
+      "status": "accepted",
+      "notes": [
+        "Syntactically valid command prefix.",
+        "Feasible on this macOS environment.",
+        "Reasonable non-destructive directory-listing prefix."
+      ]
+    },
+    {
+      "command": "lsof",
+      "reviewedAt": "2026-04-29",
+      "status": "accepted",
+      "notes": [
+        "Syntactically valid command prefix.",
+        "Feasible on this macOS environment.",
+        "Reasonable non-destructive open-file and socket inspection prefix."
+      ]
+    },
+    {
+      "command": "cat",
+      "reviewedAt": "2026-04-29",
+      "status": "accepted",
+      "notes": [
+        "Syntactically valid command prefix.",
+        "Feasible on this macOS environment.",
+        "Reasonable read-only file content inspection prefix."
+      ]
+    },
+    {
+      "command": "./ts-build/script.sh",
+      "reviewedAt": "2026-04-29",
+      "status": "forced",
+      "notes": [
+        "Accepted by explicit user override via `force ./ts-build/script.sh`.",
+        "This prefix remains admitted for the current batch even though normal review rejected it."
+      ]
+    },
+    {
+      "command": "mvn",
+      "reviewedAt": "2026-04-29",
+      "status": "forced",
+      "notes": [
+        "Accepted by explicit user override via `force mvn`.",
+        "This prefix remains admitted for the current batch even though normal review rejected it."
+      ]
+    },
+    {
+      "command": "nix-shell",
+      "reviewedAt": "2026-04-29",
+      "status": "forced",
+      "notes": [
+        "Accepted by explicit user override via `force nix-shell`.",
+        "This prefix remains admitted for the current batch even though normal review rejected it."
+      ]
+    }
+  ],
+  "rejectedCommands": [
+    {
+      "command": "mvn",
+      "reviewedAt": "2026-04-29",
+      "status": "rejected",
+      "notes": [
+        "Syntactically valid command prefix.",
+        "Not currently available on the executable path in this environment.",
+        "Too broad for a generally safe non-interactive allowlist entry because Maven can execute arbitrary build phases, plugins, writes, and network activity."
+      ]
+    },
+    {
+      "command": "pytest",
+      "reviewedAt": "2026-04-29",
+      "status": "rejected",
+      "notes": [
+        "Syntactically valid command prefix.",
+        "Not currently available on the executable path in this environment.",
+        "Too broad for a generally safe non-interactive allowlist entry because tests can execute arbitrary code, mutate working trees, and create cache or coverage artifacts."
+      ]
+    },
+    {
+      "command": "./ts-build/script.sh",
+      "reviewedAt": "2026-04-29",
+      "status": "rejected",
+      "notes": [
+        "Syntactically valid relative command path.",
+        "Not feasible as submitted because `/Users/aruntho/Work/sandbox/research/ts-build/script.sh` does not exist.",
+        "A path-specific script can be reconsidered once the exact existing script path is identified."
+      ]
+    },
+    {
+      "command": "nix-shell",
+      "reviewedAt": "2026-04-29",
+      "status": "rejected",
+      "notes": [
+        "Syntactically valid command prefix.",
+        "Not currently available on the executable path in this environment.",
+        "Too broad for a generally safe non-interactive allowlist entry because it can spawn arbitrary development shells, trigger downloads or builds, and run project-defined shell hooks."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "eventAt": "2026-04-29T16:01:39-0700",
+      "type": "force",
+      "command": "./ts-build/script.sh",
+      "source": "force ./ts-build/script.sh",
+      "result": "accepted"
+    },
+    {
+      "eventAt": "2026-04-29T16:01:39-0700",
+      "type": "force",
+      "command": "mvn",
+      "source": "force mvn",
+      "result": "accepted"
+    },
+    {
+      "eventAt": "2026-04-29T16:03:19-0700",
+      "type": "apply",
+      "commands": [
+        "./ts-build/script.sh",
+        "mvn"
+      ],
+      "targets": [
+        "codex",
+        "claude",
+        "cursor",
+        "windsurf"
+      ],
+      "result": "applied"
+    },
+    {
+      "eventAt": "2026-04-29T16:05:11-0700",
+      "type": "open",
+      "result": "accepted"
+    },
+    {
+      "eventAt": "2026-04-29T16:05:54-0700",
+      "type": "force",
+      "command": "nix-shell",
+      "source": "force nix-shell",
+      "result": "accepted"
+    },
+    {
+      "eventAt": "2026-04-29T16:06:11-0700",
+      "type": "close",
+      "result": "accepted"
+    },
+    {
+      "eventAt": "2026-04-29T16:06:11-0700",
+      "type": "apply",
+      "commands": [
+        "nix-shell"
+      ],
+      "targets": [
+        "codex",
+        "claude",
+        "cursor",
+        "windsurf"
+      ],
+      "result": "applied"
+    },
+    {
+      "eventAt": "2026-04-29T17:58:33-0700",
+      "type": "apply",
+      "scope": "commands",
+      "commands": [
+        "ps",
+        "ls",
+        "lsof",
+        "cat",
+        "./ts-build/script.sh",
+        "mvn",
+        "nix-shell"
+      ],
+      "targets": [
+        "codex",
+        "claude",
+        "cursor",
+        "windsurf"
+      ],
+      "result": "applied"
+    },
+    {
+      "eventAt": "2026-04-29T23:37:52-0700",
+      "type": "apply",
+      "scope": "commands",
+      "commands": [
+        "ps",
+        "ls",
+        "lsof",
+        "cat",
+        "./ts-build/script.sh",
+        "mvn",
+        "nix-shell"
+      ],
+      "targets": [
+        "codex",
+        "claude",
+        "cursor",
+        "windsurf"
+      ],
+      "result": "applied"
+    }
+  ],
+  "lastOpenedAt": "2026-04-29T16:05:11-0700",
+  "lastClosedAt": "2026-04-29T16:06:11-0700",
+  "notes": [
+    "This file tracks the active intake batch.",
+    "COMMANDS.md is updated only when intake is closed.",
+    "If the user submits `force <command>`, that prefix is accepted for the current batch even if normal review would reject it.",
+    "Force overrides are recorded in `history` as explicit events.",
+    "After `close commands`, newly accepted prefixes should be applied to supported installed agents where patch mechanisms are known, and that apply pass should be recorded in `history`.",
+    "`apply commands` reapplies the current approved set from COMMANDS.md to supported installed agent configs without changing the approved set or intake state, and it should be recorded in `history`.",
+    "`apply all` should run the command sync, approval sync, and global system-guidance sync."
+  ]
+}
